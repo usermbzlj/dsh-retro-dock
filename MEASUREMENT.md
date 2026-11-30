@@ -135,10 +135,10 @@ entries and never leaves the page unless exported.
 - **Projections available**: CTX/HIT are read directly; no DOM parsing.
 - **Projections missing**: CTX/HIT fall back to host-visible text. HIT accepts
   both `缓存命中` and `Cache hit` with up to eight non-digit characters before
-  the number. The gauge shows a `DOM` badge and the tooltip names the source
+  the number. The gauge shows an `est` badge (`估` in Chinese) and the tooltip names the source
   (`宿主统计`, `混合`, `页面文本`).
 - **Chat stream contract broken**: the meter fails closed — `data-stale="1"`,
-  a `!` quality badge, the rate reads 0 and the tooltip says the source is
+  an `off` quality badge (`停` in Chinese), the rate reads 0 and the tooltip says the source is
   unavailable — instead of counting unrelated DOM mutations.
 - **No chat hook**: the meter may fall back to DOM observation. The observer is
   attached only while the stream is unavailable, ignores the composer, this
@@ -165,7 +165,7 @@ entries and never leaves the page unless exported.
 
 ## Verification
 
-- `npm test` — 68 tests:
+- `npm test` — 71 tests:
   - measurement pure functions and host-compatible HIT formatting;
   - incremental stream counting, rewind/reset behaviour;
   - 1.2 s window, calibration deltas, bounds, generation/session resets;
