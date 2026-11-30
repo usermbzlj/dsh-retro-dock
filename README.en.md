@@ -4,7 +4,7 @@ A live speed meter for the DeepSeek Harness composer. While the model writes, a 
 
 ![Classic dual dial · dark](docs/classic-dark-en.jpg)
 
-> [Light specimen](docs/classic-light-en.jpg) · [Settings · dark](docs/settings-dark-en.jpg) · [Settings · light](docs/settings-light-en.jpg) · [Measurement contract](MEASUREMENT.md) · [Changelog](CHANGELOG.md) · [中文](README.md)
+> [Light specimen](docs/classic-light-en.jpg) · [Settings · dark](docs/settings-dark-en.jpg) · [Settings · light](docs/settings-light-en.jpg) · [Measurement contract](MEASUREMENT.md) · [Design notes on the four looks (Chinese)](docs/seven-designs.md) · [Changelog](CHANGELOG.md) · [中文](README.md)
 
 ## What you can read at a glance
 
@@ -92,8 +92,9 @@ npm run build      # bundle src/ into client.js
 npm test           # 71 tests
 npm run preview    # build docs/gallery.html (specimen sheet and settings)
 npm run shots      # needs Chromium: npx playwright install chromium
-node review/states-shoot.mjs   # every look × placement × state, for visual review
 ```
+
+The visual-review script `review/states-shoot.mjs` (every look × placement × state) lives in `review/`, which is not committed to the repository, so a fresh clone does not have it.
 
 `client.js` is a build artifact; do not edit it by hand. Source layout:
 
@@ -105,13 +106,17 @@ src/engine.js         process-wide engine (including last-turn stats)
 src/prefs.js          preference store and migrations
 src/themes.js         preference validation
 src/i18n.js           Chinese / English strings
+src/plugin.js         host glue: style injection, slot registration, debug mirror
+src/designs/meta.js   names and descriptions for VU / Chart / Swiss
 src/ui/classic.js     classic dual dial
 src/ui/design-gauge.js shared shell for VU / Chart / Swiss
 src/ui/designs/       the three mechanisms plus shared parts (drum, lamps, minimal line)
 src/ui/gauge.js       slot component and state wiring
 src/ui/settings.js    host settings page
+src/ui/read-dom.js    page-text fallback (when host projections are missing)
 src/styles/           matching CSS
-scripts/              build / gallery / shots
+scripts/              build / gallery / shots / catalogue
+test/                 tests (npm test)
 ```
 
 ## Versions
