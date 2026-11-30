@@ -4,7 +4,7 @@
 
 ![经典双表盘 · 深色](docs/classic-dark.jpg)
 
-> [浅色样张](docs/classic-light.jpg) · [设置页 · 深色](docs/settings-dark.jpg) · [设置页 · 浅色](docs/settings-light.jpg) · [测量契约](MEASUREMENT.md) · [更新记录](CHANGELOG.md) · [English](README.en.md)
+> [浅色样张](docs/classic-light.jpg) · [设置页 · 深色](docs/settings-dark.jpg) · [设置页 · 浅色](docs/settings-light.jpg) · [测量契约](MEASUREMENT.md) · [四种外观的设计说明](docs/seven-designs.md) · [更新记录](CHANGELOG.md) · [English](README.en.md)
 
 ## 一眼能读到什么
 
@@ -92,8 +92,9 @@ npm run build      # 把 src/ 打包成 client.js
 npm test           # 71 项测试
 npm run preview    # 生成 docs/gallery.html（样张与设置页）
 npm run shots      # 需要 Chromium：npx playwright install chromium
-node review/states-shoot.mjs   # 四种外观 × 两个位置 × 全部状态的验收截图
 ```
+
+验收截图脚本 `review/states-shoot.mjs`（四种外观 × 两个位置 × 全部状态）放在 `review/` 目录，这个目录没有提交到仓库，克隆下来的代码里没有它。
 
 `client.js` 是构建产物，不要手改。源码结构：
 
@@ -105,13 +106,17 @@ src/engine.js         进程级引擎（含最近一轮统计）
 src/prefs.js          偏好存储与迁移
 src/themes.js         样式、密度、量程等偏好校验
 src/i18n.js           中英文字符串
+src/plugin.js         接入宿主：注入样式、注册槽位、调试镜像
+src/designs/meta.js   VU / 记录纸 / 瑞士尺的名称与说明
 src/ui/classic.js     经典双表盘
 src/ui/design-gauge.js VU / 记录纸 / 瑞士尺共用的外壳
 src/ui/designs/       三套机构 + 共用零件（鼓轮、信号灯、最小读数行）
 src/ui/gauge.js       槽位组件与状态接线
 src/ui/settings.js    宿主设置页
+src/ui/read-dom.js    页面文本回退（宿主投影缺失时用）
 src/styles/           对应 CSS
-scripts/              build / gallery / shots
+scripts/              build / gallery / shots / catalogue
+test/                 测试（npm test）
 ```
 
 ## 版本说明
